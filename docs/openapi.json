@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MatemEasy API",
+    "version": "0.1.0",
+    "description": "Adaptive math-testing platform. Dual JWT auth (HttpOnly cookie + Bearer)."
+  },
+  "servers": [{ "url": "/api" }],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" },
+      "cookie": { "type": "apiKey", "in": "cookie", "name": "accessToken" }
+    }
+  },
+  "security": [{ "bearer": [] }, { "cookie": [] }],
+  "paths": {
+    "/health": { "get": { "summary": "Liveness + DB status", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/auth/register": { "post": { "summary": "Register", "security": [], "responses": { "201": { "description": "Created" }, "409": { "description": "Email taken" } } } },
+    "/auth/login": { "post": { "summary": "Login", "security": [], "responses": { "200": { "description": "OK" }, "401": { "description": "Invalid credentials" } } } },
+    "/auth/refresh": { "post": { "summary": "Rotate tokens (refresh cookie)", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/auth/logout": { "post": { "summary": "Logout", "responses": { "200": { "description": "OK" } } } },
+    "/auth/me": { "get": { "summary": "Current user", "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" } } } },
+    "/content/topics": { "get": { "summary": "List topics", "security": [], "responses": { "200": { "description": "OK" } } }, "post": { "summary": "Create topic (admin)", "responses": { "201": { "description": "Created" } } } },
+    "/content/questions": { "get": { "summary": "List questions (teacher)", "responses": { "200": { "description": "OK" } } }, "post": { "summary": "Create question (teacher)", "responses": { "201": { "description": "Created" } } } },
+    "/tests": { "get": { "summary": "List tests", "responses": { "200": { "description": "OK" } } }, "post": { "summary": "Create test (teacher)", "responses": { "201": { "description": "Created" } } } },
+    "/attempts/start": { "post": { "summary": "Start/resume an attempt", "responses": { "201": { "description": "State + first question" } } } },
+    "/attempts/{id}/answer": { "put": { "summary": "Save an answer", "responses": { "200": { "description": "Updated state" } } } },
+    "/attempts/{id}/submit": { "post": { "summary": "Submit + grade", "responses": { "200": { "description": "Result" } } } },
+    "/attempts/{id}/review": { "get": { "summary": "Graded review", "responses": { "200": { "description": "Per-question breakdown" } } } },
+    "/attempts/{id}/hint": { "post": { "summary": "Reveal a hint (spends XP)", "responses": { "200": { "description": "Hint content" } } } },
+    "/stats/me": { "get": { "summary": "Student statistics", "responses": { "200": { "description": "OK" } } } },
+    "/stats/teacher": { "get": { "summary": "Teacher analytics", "responses": { "200": { "description": "OK" } } } },
+    "/gamification/achievements": { "get": { "summary": "Achievements (locked + unlocked)", "responses": { "200": { "description": "OK" } } } },
+    "/gamification/leaderboard": { "get": { "summary": "Leaderboard + my rank", "responses": { "200": { "description": "OK" } } } },
+    "/gamification/daily/start": { "post": { "summary": "Start today's daily challenge", "responses": { "200": { "description": "testId" } } } },
+    "/battles/me": { "get": { "summary": "Battle history + ELO", "responses": { "200": { "description": "OK" } } } }
+  }
+}

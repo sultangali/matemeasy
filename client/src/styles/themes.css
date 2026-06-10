@@ -1,0 +1,103 @@
+/* MatemEasy — "Electric" design tokens. Bright, vivid, modern.
+ * Light (default) + dark (.dark) + high-contrast (.contrast).
+ * Signature: electric violet → cyan, with punchy semantic colors. */
+
+:root {
+  --bg-primary: #f7f8fd; /* cool clean */
+  --bg-secondary: #eef0fa; /* cards, sections */
+  --bg-elevated: #ffffff; /* modals, popovers */
+
+  --text-primary: #15152e; /* deep indigo ink */
+  --text-secondary: #565680;
+  --text-tertiary: #9494b8;
+
+  --border: #e3e5f4;
+  --border-strong: #d2d5ec;
+
+  --accent: #6d4dff; /* electric violet */
+  --accent-hover: #5a36f5;
+  --accent-soft: #ece8ff; /* tinted accent surface */
+  --accent-2: #16c8ff; /* electric cyan — gradient partner */
+  --accent-fg: #ffffff; /* text on accent */
+
+  --success: #12c45e; /* vivid green */
+  --success-soft: #d9f7e6;
+  --warning: #ff9d00; /* vivid amber */
+  --warning-soft: #fff0d6;
+  --error: #fb2f4a; /* vivid red */
+  --error-soft: #ffe1e5;
+
+  /* Vivid gradient mesh: violet + cyan + pink. */
+  --mesh: radial-gradient(at 16% 10%, rgba(109, 77, 255, 0.18) 0px, transparent 45%),
+    radial-gradient(at 84% 6%, rgba(22, 200, 255, 0.16) 0px, transparent 42%),
+    radial-gradient(at 70% 90%, rgba(255, 77, 166, 0.12) 0px, transparent 45%);
+
+  --shadow-sm: 0 1px 2px rgba(30, 25, 70, 0.06);
+  --shadow-md: 0 6px 22px rgba(60, 50, 130, 0.10), 0 2px 6px rgba(60, 50, 130, 0.06);
+  --shadow-lg: 0 22px 50px rgba(60, 50, 130, 0.16), 0 6px 14px rgba(60, 50, 130, 0.08);
+  --shadow-accent: 0 14px 34px rgba(109, 77, 255, 0.40);
+
+  color-scheme: light;
+}
+
+/* High-contrast accessibility theme (WCAG AAA-ish). */
+.contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-elevated: #141414;
+  --text-primary: #ffffff;
+  --text-secondary: #e6e6e6;
+  --text-tertiary: #b6b6b6;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+  --accent: #00e5ff;
+  --accent-hover: #5cf0ff;
+  --accent-soft: #00222a;
+  --accent-2: #d0ff00;
+  --accent-fg: #000000;
+  --success: #00e676;
+  --success-soft: #002a12;
+  --warning: #ffd400;
+  --warning-soft: #221d00;
+  --error: #ff5252;
+  --error-soft: #2a0a0a;
+  --mesh: none;
+  color-scheme: dark;
+}
+
+.dark {
+  --bg-primary: #0d0d1c; /* deep indigo-black */
+  --bg-secondary: #15172c;
+  --bg-elevated: #1d2039;
+
+  --text-primary: #f1f1fb;
+  --text-secondary: #a7a7cc;
+  --text-tertiary: #6c6c92;
+
+  --border: #292c49;
+  --border-strong: #383c5e;
+
+  --accent: #8a6dff; /* brighter violet for dark */
+  --accent-hover: #9d85ff;
+  --accent-soft: #211d44;
+  --accent-2: #3dd6ff;
+  --accent-fg: #0d0d1c;
+
+  --success: #2fdc86;
+  --success-soft: #0c2a1a;
+  --warning: #ffc04d;
+  --warning-soft: #2c2410;
+  --error: #ff5c6e;
+  --error-soft: #2e1418;
+
+  --mesh: radial-gradient(at 16% 10%, rgba(138, 109, 255, 0.22) 0px, transparent 45%),
+    radial-gradient(at 84% 6%, rgba(61, 214, 255, 0.18) 0px, transparent 42%),
+    radial-gradient(at 70% 90%, rgba(255, 100, 180, 0.14) 0px, transparent 45%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.4);
+  --shadow-accent: 0 14px 34px rgba(138, 109, 255, 0.45);
+
+  color-scheme: dark;
+}
